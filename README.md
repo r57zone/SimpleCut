@@ -1,7 +1,7 @@
 ﻿[![EN](https://user-images.githubusercontent.com/9499881/33184537-7be87e86-d096-11e7-89bb-f3286f752bc6.png)](https://github.com/r57zone/SimpleCut/)
 [![RU](https://user-images.githubusercontent.com/9499881/27683795-5b0fbac6-5cd8-11e7-929c-057833e01fb1.png)](https://github.com/r57zone/SimpleCut/blob/master/README.RU.md)
 # SimpleCut
-A simple and convenient video editor. Trim and arrange video clips, add music, text, effects, and transitions. Create your own videos without a steep learning curve.
+A simple and convenient video editor. Trim and arrange video clips, add music, text, effects, and transitions. Create your own videos without a steep learning curve. Powered by [FFmpeg](https://ffmpeg.org).
 
 ## Features
 - **Editing:** multiple video and audio tracks, splitting, moving and trimming clips, magnetic snapping, undo and redo.
@@ -42,7 +42,6 @@ A simple and convenient video editor. Trim and arrange video clips, add music, t
    ```
 
 ## Report a Bug
-
 If an error occurs during video export, the editor fails to render a file, or the export process gets stuck, create a GitHub [Issue](https://github.com/r57zone/SimpleCut/issues) and attach:
 
 - The log file (`.log`) — enable the **Log** option in the video export window.
@@ -51,10 +50,11 @@ If an error occurs during video export, the editor fails to render a file, or th
 This will help identify the cause of the problem and fix it.
 
 ## Credits
-
 - [ChatGPT](https://chatgpt.com) — for the initial prototype.
 - [Qwen AI](https://chat.qwen.ai) — for project improvements.
 - [Claude AI](https://claude.ai) — for the final refinements.
+- [FFmpeg](https://ffmpeg.org) — for video and audio processing tools.
+- [Python](https://www.python.org) and [PySide6](https://doc.qt.io/qtforpython-6/) — for the technologies used to build the project.
 
 ## Feedback
 

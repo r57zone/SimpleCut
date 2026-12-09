@@ -1,7 +1,7 @@
 ﻿[![EN](https://user-images.githubusercontent.com/9499881/33184537-7be87e86-d096-11e7-89bb-f3286f752bc6.png)](https://github.com/r57zone/SimpleCut/blob/master/README.md)
 [![RU](https://user-images.githubusercontent.com/9499881/27683795-5b0fbac6-5cd8-11e7-929c-057833e01fb1.png)](https://github.com/r57zone/SimpleCut/blob/master/README.RU.md) 
 # SimpleCut
-Простой и удобный видеоредактор. Обрезайте и располагайте видеоклипы, добавляйте музыку, текст, эффекты и переходы. Создавайте собственные видео без сложного обучения.
+Простой и удобный видеоредактор. Обрезайте и располагайте видеоклипы, добавляйте музыку, текст, эффекты и переходы. Создавайте собственные видео без сложного обучения. Работает на базе [FFmpeg](https://ffmpeg.org).
 
 ## Особенности
 - **Монтаж:** несколько видео- и аудиодорожек, разрезание, перемещение и обрезка клипов, магнитная привязка, отмена и повтор действий.
@@ -46,9 +46,11 @@
 Это позволит разобраться в причине ошибки и исправить её.
 
 ## Благодарности
-- [ChatGPT](https://chatgpt.com) - за первоначальный прототип.
-- [Qwen AI](https://chat.qwen.ai) - за улучшения проекта.
-- [Claude AI](https://claude.ai) - за финальные доработки.
+- [ChatGPT](https://chatgpt.com) — за первоначальный прототип.
+- [Qwen AI](https://chat.qwen.ai) — за улучшения проекта.
+- [Claude AI](https://claude.ai) — за финальные доработки.
+- [FFmpeg](https://ffmpeg.org/) — за инструменты обработки видео и аудио.
+- [Python](https://www.python.org/) и [PySide6](https://doc.qt.io/qtforpython-6/) — за технологии, на которых создан проект.
 
 ## Обратная связь
 `r57zone@gmail.com`
