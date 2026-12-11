@@ -6,10 +6,10 @@ A simple and convenient video editor. Trim and arrange video clips, add music, t
 ## Features
 - **Editing:** multiple video and audio tracks, splitting, moving and trimming clips, magnetic snapping, undo and redo.
 - **Image editing:** cropping, rotation, speed adjustment, scaling, and color correction.
-- **Text:** add titles with customizable fonts, colors, outlines, backgrounds, shadows, and animations.
 - **Effects:** VHS, blur, shake, wave, fade in and fade out.
 - **Transitions:** Crossfade, Wipe, Push, Smooth Zoom, and Glitch.
 - **Filters:** object removal, chroma key (green screen), sharpening, denoising, and video stabilization.
+- **Text:** add titles with customizable fonts, colors, outlines, backgrounds, shadows, and animations.
 - **Animation export:** export selected clips as GIF, MP4, and WebM, including seamless loops.
 - **Hardware acceleration:** encoding support via NVIDIA NVENC, Intel Quick Sync, AMD AMF, and Apple VideoToolbox.
 - **Multilingual interface:** 13 languages: English, Russian, Simplified Chinese, Traditional Chinese, Spanish, Brazilian Portuguese, French, German, Japanese, Arabic, Italian, Korean, and Turkish.
@@ -50,7 +50,7 @@ If an error occurs during video export, the editor fails to render a file, or th
 This will help identify the cause of the problem and fix it.
 
 ## Credits
-- [ChatGPT](https://chatgpt.com) — for the initial prototype.
+- [ChatGPT](https://chatgpt.com) — for the initial prototype and icon.
 - [Qwen AI](https://chat.qwen.ai) — for project improvements.
 - [Claude AI](https://claude.ai) — for the final refinements.
 - [FFmpeg](https://ffmpeg.org) — for video and audio processing tools.
