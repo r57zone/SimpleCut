@@ -12,8 +12,8 @@ from i18n import tr
 # Program information (shown in the "About" dialog).
 # Сведения о программе (показываются в диалоге «О программе»).
 APP_NAME = "SimpleCut"
-APP_VERSION = "1.0"
-APP_DATE = "11.12.26"      # date of last update / дата последнего обновления
+APP_VERSION = "1.0.1"
+APP_DATE = "27.12.26"      # date of last update / дата последнего обновления
 GITHUB_URL = "https://github.com/r57zone/SimpleCut"
 
 

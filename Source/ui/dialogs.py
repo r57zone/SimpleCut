@@ -817,7 +817,7 @@ class GifExportDialog(QDialog):
     BITRATES = (700, 1000, 1200, 1500, 2000)
     FORMATS = (("gif", "GIF"), ("mp4", "MP4"), ("webm", "WEBM"))
 
-    SCALES = (0.75, 0.5, 0.4, 0.3, 0.2, 0.1)
+    SCALES = (3.0, 2.5, 2.0, 1.75, 1.5, 1.25, 1.0, 0.75, 0.5, 0.4, 0.3, 0.2, 0.1)
 
     def __init__(self, settings, parent=None, output_path=None, duration=0.0, frame_image=None):
         super().__init__(parent)
@@ -832,7 +832,7 @@ class GifExportDialog(QDialog):
         self._ratio = self._project_width / float(self._project_height)
         self._frame_image = frame_image
         self._crop = None                    # x, y, w, h in project pixels / в пикселях проекта
-        self._scale = 0.5                    # last chosen scale factor / последний выбранный масштаб
+        self._scale = 1.0                    # current scale factor (1x = project size) / текущий масштаб (1x = размер проекта)
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
@@ -866,30 +866,31 @@ class GifExportDialog(QDialog):
         size_row.addWidget(self.width_spin, 1)
         size_row.addWidget(QLabel(tr("OS_HEIGHT")))
         size_row.addWidget(self.height_spin, 1)
+        # Scale factors: one button right of the size fields. / Масштабы: одна кнопка справа от полей размера.
+        self.scale_button = QPushButton()
+        size_row.addWidget(self.scale_button)
         form.addRow(tr("GIF_SIZE"), size_row)
 
         self.keep_ratio = QCheckBox(tr("GIF_KEEP_RATIO"))
         self.keep_ratio.setChecked(True)
         form.addRow("", self.keep_ratio)
 
-        preset_row = QHBoxLayout()
-        preset_row.setSpacing(5)
-        source_button = QPushButton(tr("GIF_SRC_SIZE"))
-        source_button.clicked.connect(lambda: self._apply_size(1.0))
-        # One button with a list of scale factors replaces "half" and "third".
-        # Одна кнопка со списком масштабов заменяет «половину» и «треть».
-        self.scale_button = QPushButton()
         scale_menu = QMenu(self.scale_button)
         for factor in self.SCALES:
             scale_menu.addAction(self._scale_text(factor)).triggered.connect(
                 lambda _checked=False, f=factor: self._apply_size(f))
         self.scale_button.setMenu(scale_menu)
+        crop_row = QHBoxLayout()
         crop_button = QPushButton(tr("GIF_CROP"))
         crop_button.clicked.connect(self._open_crop)
-        preset_row.addWidget(source_button)
-        preset_row.addWidget(self.scale_button)
-        preset_row.addWidget(crop_button)
-        form.addRow("", preset_row)
+        crop_row.addWidget(crop_button)
+        # Separate reset button: removes the crop and restores the project size (1x).
+        # Отдельная кнопка сброса: убирает обрезку и возвращает размер проекта (1x).
+        reset_button = QPushButton(tr("RESET"))
+        reset_button.clicked.connect(self._reset_size)
+        crop_row.addWidget(reset_button)
+        crop_row.addStretch(1)
+        form.addRow("", crop_row)
 
         # Frame rate: list + manual input. / Частота кадров: список + ручной ввод.
         self.rate_combo = QComboBox()
@@ -976,7 +977,7 @@ class GifExportDialog(QDialog):
         self.path_edit.setText(os.path.splitext(base)[0] + ".gif")
 
         self._fill_rates()
-        self._apply_size(0.5)
+        self._apply_size(1.0)
         self._format_changed()
         self.width_spin.valueChanged.connect(self._width_changed)
         self.height_spin.valueChanged.connect(self._height_changed)
@@ -1065,20 +1066,29 @@ class GifExportDialog(QDialog):
                                 self._crop, self)
         if dialog.exec() != QDialog.Accepted:
             return
+        # Keep the chosen output size relative to the area: factor = current width / width of the old area.
+        # Сохраняем выбранный размер относительно области: масштаб = текущая ширина / ширина прежней области.
+        old_w = self._base_size()[0]
+        factor = self.width_spin.value() / float(old_w) if old_w else self._scale
         rect = dialog.result_rect()
         full = (0, 0, self._project_width, self._project_height)
         self._crop = None if rect == full else rect
         base_w, base_h = self._base_size()
         self._ratio = base_w / float(base_h)
-        self._apply_size(self._scale)
+        self._apply_size(factor)
+
+    def _reset_size(self):
+        """Remove the crop and go back to the project size. / Убрать обрезку и вернуть размер проекта."""
+        self._crop = None
+        self._ratio = self._project_width / float(self._project_height)
+        self._apply_size(1.0)
 
     @staticmethod
     def _even(value):
         return max(16, int(round(value)) // 2 * 2)
 
     def _apply_size(self, factor):
-        if factor != 1.0:
-            self._scale = factor
+        self._scale = factor
         base_w, base_h = self._base_size()
         self.scale_button.setText(self._scale_text(self._scale))
         self._syncing = True
