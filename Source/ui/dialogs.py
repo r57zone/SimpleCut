@@ -1186,7 +1186,9 @@ class GifExportDialog(QDialog):
 class ClipPropertiesDialog(QDialog):
     """Clip properties: a lost file can be relinked. / Свойства фрагмента: можно перепривязать потерянный файл."""
 
-    def __init__(self, clip, parent=None, project_dir=None):
+    def __init__(self, clip, parent=None, project_dir=None, mono=None):
+        """mono: None = the clip has no sound to convert, otherwise the current mono state of its audio.
+        mono: None — у клипа нет звука для преобразования, иначе текущее состояние моно его звука."""
         super().__init__(parent)
         self.setWindowTitle(tr("PROPS_TITLE"))
         self.old_turn = place_turn(clip.get("place"))
@@ -1245,6 +1247,13 @@ class ClipPropertiesDialog(QDialog):
         self.level.setValue(int(round(float(clip.get("level", 1.0)) * 100)))
         form.addRow(tr("VOLUME_PCT") if clip.get("kind") == "audio"
                     else tr("OPACITY_PCT"), self.level)
+
+        # Mono sound: the stereo channels are mixed into one (audio clips and the sound of video clips).
+        # Моно-звук: стереоканалы сводятся в один (аудиоклипы и звук видеоклипов).
+        self.mono = QCheckBox(tr("MONO_AUDIO"))
+        self.mono.setChecked(bool(mono))
+        self.mono.setEnabled(mono is not None)
+        form.addRow("", self.mono)
 
         # Orientation: crop, size and filters then work with the turned picture.
         # Ориентация: обрезка, размер и фильтры затем работают с повёрнутой картинкой.
@@ -1344,6 +1353,10 @@ class ClipPropertiesDialog(QDialog):
 
     def turn(self):
         return int(self.turn_combo.currentData() or 0)
+
+    def mono_checked(self):
+        """True / False, or None when the clip has no sound. / True / False или None, если у клипа нет звука."""
+        return self.mono.isChecked() if self.mono.isEnabled() else None
 
     def apply_to(self, clip):
         clip["name"] = self.name_edit.text().strip() or clip.get("name", tr("CLIP_FALLBACK_NAME"))

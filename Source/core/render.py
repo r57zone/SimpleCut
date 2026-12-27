@@ -905,12 +905,15 @@ def _compose(tracks, width, height, fps, want_audio=True,
             track = tracks[clip["track_index"]]
             volume = max(0.0, min(1.0, float(track.get("volume", 1.0)) * clip_level(clip)))
             fade_in, fade_out = clip_audio_fades(track, clip)
-            chain = ("[{i}:a]aformat=sample_fmts=fltp:sample_rates={rate}:"
+            # Mono sound: mix down to one channel first, then back to the output layout (both sides get the same signal).
+            # Моно-звук: сначала сведение в один канал, затем обратно в выходную раскладку (обе стороны одинаковы).
+            mono_step = "aformat=channel_layouts=mono," if clip.get("mono") and layout_name != "mono" else ""
+            chain = ("[{i}:a]" + mono_step + "aformat=sample_fmts=fltp:sample_rates={rate}:"
                      "channel_layouts={layout},{tempo}atrim=duration={d:.6f},"
-                     "asetpts=PTS-STARTPTS,volume={v:.4f}".format(
+                     "asetpts=PTS-STARTPTS,volume={v:.4f}").format(
                          i=input_index, rate=audio_rate, layout=layout_name,
                          tempo=atempo_filter(clip_speed(clip)),
-                         d=duration, v=volume))
+                         d=duration, v=volume)
             if fade_in >= 0.01:
                 chain += ",afade=t=in:st=0:d={:.4f}:curve=qsin".format(fade_in)
             if fade_out >= 0.01:

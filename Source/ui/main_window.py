@@ -1232,11 +1232,20 @@ class MainWindow(QMainWindow):
         _, clip = self.timeline.find_clip(clip_id)
         if clip is None:
             return
-        dialog = ClipPropertiesDialog(clip, self, project_dir=self._project_dir())
+        sound = self._sound_clips(clip)
+        dialog = ClipPropertiesDialog(clip, self, project_dir=self._project_dir(),
+                                      mono=(any(c.get("mono") for c in sound) if sound else None))
         if dialog.exec() != QDialog.Accepted:
             return
         old_path = clip.get("path", "")
         changed = dialog.apply_to(clip)
+        mono = dialog.mono_checked()
+        if mono is not None:
+            for target in sound:
+                if mono:
+                    target["mono"] = True
+                else:
+                    target.pop("mono", None)
         if clip.get("kind") in ("video", "image") and dialog.turn() != dialog.old_turn:
             self._set_clip_turn(clip, dialog.turn() - dialog.old_turn)
         if changed and clip.get("kind") != "text" and os.path.isfile(clip.get("path", "")):
@@ -1266,6 +1275,17 @@ class MainWindow(QMainWindow):
         self.timeline.content_changed.emit()
         self.timeline.sync_scrollbar()
         self.invalidate_preview()
+
+    def _sound_clips(self, clip):
+        """The clip itself if it is audio, plus the linked audio clips of a video clip (its sound).
+        Сам клип, если это аудио, и связанные аудиоклипы видеоклипа (его звук)."""
+        if clip.get("kind") == "audio":
+            return [clip]
+        if clip.get("kind") != "video":
+            return []
+        from core.model import link_group
+        return [c for _, c in link_group(self.timeline.tracks, clip, only_linked=True)
+                if c.get("kind") == "audio"]
 
     def _set_clip_turn(self, clip, delta):
         """Turn the clip picture by delta degrees; the frame and the crop margins turn with it.
